@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quicksort Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>QUICKSORT <span class="neon-text">VISUALIZER</span></h1>
+            <p class="subtitle">Experience the power of divide and conquer on massive datasets.</p>
+        </header>
+
+        <main>
+            <div class="canvas-container">
+                <canvas id="visualizerCanvas"></canvas>
+                <div class="stats-overlay">
+                    <div class="stat-box">
+                        <span class="stat-label">Array Size</span>
+                        <span class="stat-value" id="sizeValueDisplay">5000</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Comparisons</span>
+                        <span class="stat-value" id="comparisons">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Swaps</span>
+                        <span class="stat-value" id="swaps">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Current Action</span>
+                        <span class="stat-value neon-text" id="actionDisplay" style="font-size: 1rem; color: var(--neon-yellow);">Ready</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Status</span>
+                        <span class="stat-value neon-text" id="status">Waiting</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="color-legend glass-panel">
+                <div class="legend-item"><span class="color-box" style="background: var(--neon-blue);"></span> Unsorted</div>
+                <div class="legend-item"><span class="color-box" style="background: var(--neon-green);"></span> Pivot (P)</div>
+                <div class="legend-item"><span class="color-box" style="background: var(--neon-yellow);"></span> Comparing (j)</div>
+                <div class="legend-item"><span class="color-box" style="background: var(--neon-pink);"></span> Swapping (i)</div>
+                <div class="legend-item"><span class="color-box" style="background: var(--neon-purple);"></span> Sorted</div>
+            </div>
+
+            <div class="controls-panel glass-panel">
+                <div class="control-group">
+                    <label for="arraySize">Array Elements: <span id="sizeLabel">20</span></label>
+                    <input type="range" id="arraySize" min="5" max="50" step="1" value="20">
+                </div>
+                
+                <div class="control-group">
+                    <label for="sortSpeed">Animation Speed: <span id="speedLabel">Max</span></label>
+                    <input type="range" id="sortSpeed" min="1" max="100" value="100">
+                </div>
+
+                <div class="button-group">
+                    <button id="generateBtn" class="btn btn-secondary">Generate Array</button>
+                    <button id="sortBtn" class="btn btn-primary">Start Sorting</button>
+                    <button id="pauseBtn" class="btn btn-secondary" style="display:none;">Pause</button>
+                    <button id="stepBtn" class="btn btn-secondary" style="display:none;">Step</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
